@@ -1,16 +1,17 @@
 ol.proj.proj4.register(proj4);
-//ol.proj.get("EPSG:3857").setExtent([-936387.629108, 5046203.727428, -929493.678190, 5050580.021886]);
+//ol.proj.get("EPSG:3857").setExtent([-935679.699122, 5046141.944447, -929583.778370, 5050518.238906]);
 var wms_layers = [];
 
 
-        var lyr_OpenStreetMap_0 = new ol.layer.Tile({
-            'title': 'OpenStreetMap',
+        var lyr_GoogleHybrid_0 = new ol.layer.Tile({
+            'title': 'Google Hybrid',
+            'type':'base',
             'opacity': 1.000000,
             
             
             source: new ol.source.XYZ({
-            attributions: ' ',
-                url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
+            attributions: '<a href="https://www.google.at/permissions/geoguidelines/attr-guide.html">Map data ©2015 Google</a>',
+                url: 'https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}'
             })
         });
 var format_Zonas_1 = new ol.format.GeoJSON();
@@ -54,8 +55,8 @@ var lyr_Rotas_2 = new ol.layer.Vector({
     <img src="styles/legend/Rotas_2_9.png" /> P9<br />\
     <img src="styles/legend/Rotas_2_10.png" /> <br />' });
 
-lyr_OpenStreetMap_0.setVisible(true);lyr_Zonas_1.setVisible(true);lyr_Rotas_2.setVisible(true);
-var layersList = [lyr_OpenStreetMap_0,lyr_Zonas_1,lyr_Rotas_2];
+lyr_GoogleHybrid_0.setVisible(true);lyr_Zonas_1.setVisible(true);lyr_Rotas_2.setVisible(true);
+var layersList = [lyr_GoogleHybrid_0,lyr_Zonas_1,lyr_Rotas_2];
 lyr_Zonas_1.set('fieldAliases', {'OBJECTID': 'OBJECTID', 'DIST_ID': 'DIST_ID', 'DIST_NAME': 'DIST_NAME', 'SHAPE_Length': 'SHAPE_Length', 'SHAPE_Area': 'SHAPE_Area', });
 lyr_Rotas_2.set('fieldAliases', {'OBJECTID': 'OBJECTID', 'Toponimia': 'Toponimia', 'Freguesia': 'Freguesia', 'Tipo': 'Tipo', 'ZONA': 'ZONA', 'Shape_Length': 'Shape_Length', });
 lyr_Zonas_1.set('fieldImages', {'OBJECTID': 'TextEdit', 'DIST_ID': 'Range', 'DIST_NAME': 'TextEdit', 'SHAPE_Length': 'TextEdit', 'SHAPE_Area': 'TextEdit', });
